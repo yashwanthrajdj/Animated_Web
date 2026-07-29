@@ -67,17 +67,29 @@ function ServiceCard({ srv, config, index, isLight, className }: {
     const rect = cardRef.current.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-    gsap.to(document.querySelectorAll(`.svc-card-${index}`), {
-      rotateX: -yPct * 8, rotateY: xPct * 8, scale: 1.04,
-      duration: 0.4, ease: 'power2.out', force3D: true
+    gsap.to(document.querySelectorAll(`.svc-inner-${index}`), {
+      rotateX: -yPct * 8, 
+      rotateY: xPct * 8, 
+      y: -15, // Pop up out of the stack
+      x: -15, // Slide left slightly out of the stack
+      scale: 1.05,
+      duration: 0.4, 
+      ease: 'power2.out', 
+      force3D: true
     });
   };
 
   const handleMouseLeave = () => {
     if (isLight) return;
-    gsap.to(document.querySelectorAll(`.svc-card-${index}`), {
-      rotateX: 0, rotateY: 0, scale: 1,
-      duration: 0.6, ease: 'power2.out', force3D: true
+    gsap.to(document.querySelectorAll(`.svc-inner-${index}`), {
+      rotateX: 0, 
+      rotateY: 0, 
+      y: 0,
+      x: 0,
+      scale: 1,
+      duration: 0.6, 
+      ease: 'power2.out', 
+      force3D: true
     });
   };
 
@@ -86,31 +98,36 @@ function ServiceCard({ srv, config, index, isLight, className }: {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`svc-card svc-card-${index} ${className} group relative rounded-2xl overflow-hidden will-change-transform cursor-default ${
-        isLight
-          ? 'bg-white shadow-[0_8px_40px_rgba(0,0,0,0.08)]'
-          : 'bg-[#111]/60 shadow-[0_8px_40px_rgba(0,0,0,0.5)] border border-white/[0.08] backdrop-blur-md'
-      }`}
-      style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
+      className={`svc-card opacity-0 svc-card-${index} ${className} group relative will-change-transform cursor-default`}
+      style={{ transformStyle: 'preserve-3d' }}
     >
-      {/* Gradient Visual Header */}
-      <div className="relative h-40 md:h-48 overflow-hidden" style={{ background: config.gradient }}>
-        <span className="absolute top-3 right-5 text-7xl md:text-8xl font-black text-white/[0.12] select-none leading-none tracking-tighter">{num}</span>
-        <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full opacity-25 blur-3xl" style={{ backgroundColor: '#fff' }} />
-        <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(circle_at_30%_60%,white_1px,transparent_1px)] bg-[size:18px_18px]" />
-        {/* Glow on hover */}
-        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/[0.06] transition-all duration-500" />
-      </div>
+      <div 
+        className={`svc-inner-${index} relative w-full h-full rounded-2xl overflow-hidden ${
+          isLight
+            ? 'bg-white shadow-[0_8px_40px_rgba(0,0,0,0.08)]'
+            : 'bg-[#111]/60 shadow-[0_8px_40px_rgba(0,0,0,0.5)] border border-white/[0.08] backdrop-blur-md'
+        }`}
+        style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
+      >
+        {/* Gradient Visual Header */}
+        <div className="relative h-40 md:h-48 overflow-hidden" style={{ background: config.gradient }}>
+          <span className="absolute top-3 right-5 text-7xl md:text-8xl font-black text-white/[0.12] select-none leading-none tracking-tighter">{num}</span>
+          <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full opacity-25 blur-3xl" style={{ backgroundColor: '#fff' }} />
+          <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(circle_at_30%_60%,white_1px,transparent_1px)] bg-[size:18px_18px]" />
+          {/* Glow on hover */}
+          <div className="absolute inset-0 bg-white/0 group-hover:bg-white/[0.06] transition-all duration-500" />
+        </div>
 
-      {/* Content */}
-      <div className="p-5 md:p-7">
-        <h3 className={`text-base md:text-lg font-bold mb-2 tracking-tight ${isLight ? 'text-[#111]' : 'text-white'}`}>{srv.title}</h3>
-        <p className={`text-xs md:text-sm leading-relaxed mb-4 ${isLight ? 'text-[#666]' : 'text-white/55'}`}>{srv.desc}</p>
-        <a href="#contact" className={`inline-flex items-center text-[10px] md:text-xs font-bold tracking-[0.15em] uppercase transition-colors duration-300 ${
-          isLight ? 'text-[#333] hover:text-[#7B2FFF]' : 'text-white/50 hover:text-[#00F0FF]'
-        }`}>
-          Discuss This <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
-        </a>
+        {/* Content */}
+        <div className="p-5 md:p-7">
+          <h3 className={`text-base md:text-lg font-bold mb-2 tracking-tight ${isLight ? 'text-[#111]' : 'text-white'}`}>{srv.title}</h3>
+          <p className={`text-xs md:text-sm leading-relaxed mb-4 ${isLight ? 'text-[#666]' : 'text-white/55'}`}>{srv.desc}</p>
+          <a href="#contact" className={`inline-flex items-center text-[10px] md:text-xs font-bold tracking-[0.15em] uppercase transition-colors duration-300 ${
+            isLight ? 'text-[#333] hover:text-[#7B2FFF]' : 'text-white/50 hover:text-[#00F0FF]'
+          }`}>
+            Discuss This <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -129,57 +146,43 @@ function OrbitalLines({ isLight }: { isLight: boolean }) {
   );
 }
 
-/* ─── Shared Section Content (renders both dark & light) ─── */
 function SectionContent({ isLight, className }: { isLight: boolean; className?: string }) {
-  const bg = isLight ? 'bg-[#F2F2F2]' : 'bg-[#0A0A0A]';
-  const bigTextColor = isLight ? 'text-[#E0E0E0]' : 'text-white/[0.03]';
-  const subtitleColor = isLight ? 'text-black/40' : 'text-white/30';
-  const headingColor = isLight ? 'text-[#111]' : 'text-white';
-  const descColor = isLight ? 'text-[#555]' : 'text-white/60';
+  const bg = isLight ? 'bg-[#F8F8F8]' : 'bg-[#0A0A0A]';
+  const headingColor = isLight ? 'text-black' : 'text-white';
+  const descColor = isLight ? 'text-black/70' : 'text-white/70';
   const layerClass = isLight ? 'light-card' : 'dark-card';
 
   return (
-    <div className={`w-full h-full flex flex-col items-center justify-center relative overflow-hidden ${bg} ${className || ''}`}>
+    <div className={`relative w-full h-full flex flex-col p-4 md:p-8 ${bg} ${isLight ? 'layer-light' : 'layer-dark'} ${className || ''}`}>
       <OrbitalLines isLight={isLight} />
 
-      {/* Giant Parallax Background Typography */}
-      <div className="absolute inset-0 pointer-events-none select-none z-[2] overflow-hidden">
-        <span className={`services-bg-text-left absolute left-[-4vw] top-[8%] text-[16vw] md:text-[14vw] font-black ${bigTextColor} leading-none tracking-[-0.04em] whitespace-nowrap will-change-transform`}>
-          SERVICES
-        </span>
-        <span className={`services-bg-text-right absolute right-[-4vw] bottom-[10%] text-[16vw] md:text-[14vw] font-black ${bigTextColor} leading-none tracking-[-0.04em] whitespace-nowrap will-change-transform`}>
-          GROWTH
-        </span>
-      </div>
-
-      {/* Centered Subtitle */}
-      <div className="absolute top-[42%] left-1/2 -translate-x-1/2 z-[3] text-center pointer-events-none">
-        <p className={`services-subtitle text-[10px] md:text-xs font-medium tracking-[0.3em] uppercase ${subtitleColor} will-change-transform`}>
-          Technology Services For Growth
-        </p>
-      </div>
-
-      {/* Card Stack (Fan Animation Target) */}
-      <div className="relative z-[5] w-full h-[50vh] md:h-[60vh] flex items-center justify-center mt-10" style={{ perspective: '2000px' }}>
-        {services.map((srv, i) => (
-          <div key={i} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[280px] md:max-w-[320px]">
-            <ServiceCard srv={srv} config={cardConfigs[i]} index={i} isLight={isLight} className={layerClass} />
-          </div>
-        ))}
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="relative z-[5] w-full max-w-6xl mx-auto px-4 md:px-8 mt-10 md:mt-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <p className={`services-bottom-text text-sm md:text-base font-medium max-w-md leading-relaxed will-change-transform ${descColor}`}>
-          End-to-end IT, cloud, software, and cybersecurity solutions built to accelerate modern businesses.
-        </p>
-        <a href="#contact" className={`services-bottom-cta inline-flex items-center text-xs font-bold tracking-[0.15em] uppercase transition-colors duration-300 will-change-transform ${
-          isLight ? 'text-[#333] hover:text-[#7B2FFF]' : 'text-white/60 hover:text-[#00F0FF]'
-        }`}>
-          Explore All Services
-          <span className="ml-3 w-8 h-[1px] inline-block transition-all duration-300 group-hover:w-12" style={{ backgroundColor: isLight ? '#333' : 'rgba(255,255,255,0.4)' }} />
-          <span className="ml-1">→</span>
-        </a>
+      <div className="relative z-10 w-full max-w-7xl mx-auto pt-24 h-full flex flex-col">
+        <div className="mb-16 max-w-4xl">
+          <h2 className={`text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tighter leading-tight ${headingColor}`}>
+            {"Technology Services Built For Growth".split(" ").map((word, i) => (
+              <span key={i} className="inline-block overflow-hidden mr-[0.25em] pb-2 -mb-2">
+                <span className="inline-block awwwards-title-word translate-y-[120%] opacity-0 rotate-[8deg] origin-top-left will-change-transform">
+                  {word}
+                </span>
+              </span>
+            ))}
+          </h2>
+          <p className={`text-xl md:text-2xl font-light max-w-2xl ${descColor}`}>
+            {"End-to-end IT, cloud, software, and cybersecurity solutions tailored to accelerate your business.".split(" ").map((word, i) => (
+              <span key={i} className="inline-block overflow-hidden mr-[0.2em] pb-1 -mb-1">
+                <span className="inline-block awwwards-desc-word translate-y-full opacity-0 will-change-transform">
+                  {word}
+                </span>
+              </span>
+            ))}
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 flex-grow" style={{ perspective: '2000px' }}>
+          {services.map((srv, i) => (
+            <ServiceCard key={i} srv={srv} config={cardConfigs[i]} isLight={isLight} index={i} className={layerClass} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -194,85 +197,189 @@ export function ServicesSection() {
       const mm = gsap.matchMedia();
 
       /* ═══ DESKTOP ═══ */
-      mm.add("(min-width: 768px)", () => {
+      mm.add("all", () => {
+        // Master Timeline for the entire section (Pinned)
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: containerRef.current,
             start: 'top top',
-            end: '+=220%',
+            end: '+=300%', // Scroll 3x viewport height to play the sequence
             scrub: 1.2,
             pin: true,
-            anticipatePin: 1,
+            anticipatePin: 1
           }
         });
 
-        // Parallax BG text drift
-        tl.to('.services-bg-text-left', { y: -180, x: 60, ease: 'none' }, 0);
-        tl.to('.services-bg-text-right', { y: 160, x: -60, ease: 'none' }, 0);
+        // 0. Awwwards Style Text Reveal (Scrubbed with the section)
+        const darkTitleWords = gsap.utils.toArray('.layer-dark .awwwards-title-word');
+        const lightTitleWords = gsap.utils.toArray('.layer-light .awwwards-title-word');
+        
+        darkTitleWords.forEach((word: any, i: number) => {
+          tl.to([word, lightTitleWords[i]], {
+            y: '0%',
+            opacity: 1,
+            rotateZ: 0,
+            duration: 1.2,
+            ease: 'expo.out',
+            force3D: true
+          }, i * 0.05); // Manual stagger
+        });
 
-        // Mask reveal circle expansion
-        tl.fromTo('.mask-circle', { attr: { r: 0 } }, { attr: { r: 3500 }, ease: 'power1.inOut', duration: 1 }, 0);
+        const darkDescWords = gsap.utils.toArray('.layer-dark .awwwards-desc-word');
+        const lightDescWords = gsap.utils.toArray('.layer-light .awwwards-desc-word');
 
-        // Orbital lines stroke-draw
+        darkDescWords.forEach((word: any, i: number) => {
+          tl.to([word, lightDescWords[i]], {
+            y: '0%',
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power3.out',
+            force3D: true
+          }, 0.2 + i * 0.015); // Manual stagger starting slightly after title
+        });
+
+        // 1. Mask reveal circle expansion
+        tl.fromTo('.mask-circle', { attr: { r: 0 } }, { attr: { r: 4000 }, ease: 'power1.inOut', duration: 2 }, 0);
+
+        // 2. Orbital lines stroke-draw
         const ellipses = gsap.utils.toArray('.orbital-ellipse');
         ellipses.forEach((el: any, i: number) => {
           const length = el.getTotalLength?.() || 2000;
           gsap.set(el, { strokeDasharray: length, strokeDashoffset: length });
-          tl.to(el, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, 0.05 + i * 0.06);
+          tl.to(el, { strokeDashoffset: 0, duration: 1.5, ease: 'none' }, 0 + i * 0.3);
         });
 
-        // Subtitle fade-in
-        tl.fromTo('.services-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.02);
-
-        // Cards: stacked at center -> fan spread
-        const darkCards = gsap.utils.toArray('.dark-card') as HTMLElement[];
-        const lightCards = gsap.utils.toArray('.light-card') as HTMLElement[];
-
-        // Initial entry: fade in as a messy stack
-        tl.fromTo(
-          [...darkCards, ...lightCards],
-          { opacity: 0, scale: 0.8, y: 100 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'power2.out', stagger: 0.02 },
-          0.1
-        );
-
-        // Spread into fan
-        for (let i = 0; i < darkCards.length; i++) {
-          const fp = fanPositions[i];
-          tl.to(
-            [darkCards[i], lightCards[i]],
-            {
-              x: fp.x, 
-              y: fp.y, 
-              rotationZ: fp.rotation,
-              scale: fp.scale,
-              duration: 0.5,
-              ease: 'power2.out',
-              force3D: true,
-            },
-            0.4 // After the stack fades in
-          );
-        }
-
-        // Bottom text + CTA
-        tl.fromTo('.services-bottom-text', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, 0.55);
-        tl.fromTo('.services-bottom-cta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.6);
-      });
-
-      /* ═══ MOBILE ═══ */
-      mm.add("(max-width: 767px)", () => {
+        // 3. 3D Stack of Cards (Dealing into Grid)
         const darkCards = gsap.utils.toArray('.dark-card') as HTMLElement[];
         const lightCards = gsap.utils.toArray('.light-card') as HTMLElement[];
         
-        // Simple vertical spread on mobile
-        gsap.fromTo([...darkCards, ...lightCards],
-          { opacity: 0, y: 60, scale: 0.9 },
-          {
-            opacity: 1, y: (i) => (i % 7) * 40 - 120, scale: 1,
-            duration: 0.7, stagger: 0.1, ease: 'power2.out', force3D: true,
-            scrollTrigger: { trigger: containerRef.current, start: 'top 75%', toggleActions: 'play none none none' }
+        darkCards.forEach((dc, i) => {
+          const dcRect = dc.getBoundingClientRect();
+          const sectionRect = containerRef.current!.getBoundingClientRect();
+          const cardCenterX = (dcRect.left - sectionRect.left) + dcRect.width / 2;
+          const cardCenterY = (dcRect.top - sectionRect.top) + dcRect.height / 2;
+
+          // 1. Initial State: 3D Stack of Cards in the Right Space
+          const rightSpaceX = window.innerWidth * 0.75 - cardCenterX;
+          const rightSpaceY = window.innerHeight * 0.4 - cardCenterY; // Aligned right of the text
+
+          // Calculate stack offsets (i=5 is top of stack, i=0 is bottom)
+          const reverseIndex = darkCards.length - 1 - i; 
+          const stackShiftX = reverseIndex * 15; // Bottom cards peek out to the right
+          const stackShiftY = reverseIndex * 15; // Bottom cards peek out to the bottom
+          const stackDepth = reverseIndex * -40; // Bottom cards are deeper in space
+
+          gsap.set([dc, lightCards[i]], {
+            x: rightSpaceX + stackShiftX,
+            y: rightSpaceY + stackShiftY,
+            z: -200 + stackDepth,
+            rotationY: -30, // Front three-quarter angle
+            rotationX: 20,  // Tilted slightly up
+            rotationZ: 5,   // Slight artistic twist
+            opacity: 1, 
+            scale: 0.55 
+          });
+
+          // 2. Fly off the stack one by one from TOP to BOTTOM
+          const flyDelay = 0.2 + reverseIndex * 0.15; // Top card (reverseIndex=0) flies first!
+
+          // Train Path: Fly off the stack, swoop around, and land in grid
+          tl.to([dc, lightCards[i]], {
+            keyframes: [
+              // Point 1: Fly off the stack towards the Left
+              {
+                x: window.innerWidth * 0.25 - cardCenterX, 
+                y: window.innerHeight * 0.25 - cardCenterY,
+                z: -50,
+                rotationZ: -15, 
+                rotationY: 20,
+                rotationX: -10,
+                scale: 0.75,
+                duration: 1.0, 
+                ease: 'sine.out' 
+              },
+              // Point 2: Swoop back across to the Right (Lower down)
+              {
+                x: window.innerWidth * 0.7 - cardCenterX, 
+                y: window.innerHeight * 0.65 - cardCenterY,
+                z: 100, // Very close to camera!
+                rotationZ: 15, 
+                rotationY: -20,
+                rotationX: 10,
+                scale: 0.9,
+                duration: 1.0,
+                ease: 'sine.inOut'
+              },
+              // Point 3: Lock into the Grid positions
+              {
+                x: 0,
+                y: 0,
+                z: 0,
+                rotationZ: 0, 
+                rotationY: 0,
+                rotationX: 0,
+                scale: 1,
+                duration: 1.2,
+                ease: 'power3.inOut'
+              }
+            ]
+          }, flyDelay); 
+        });
+      });
+
+      /* ═══ MOBILE (Added back for proper responsive scaling) ═══ */
+      mm.add("(max-width: 767px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: '+=250%',
+            scrub: 1,
+            pin: true
           }
-        );
+        });
+
+        tl.fromTo('.mask-circle', { attr: { r: 0 } }, { attr: { r: 2500 }, ease: 'power1.inOut', duration: 1.5 }, 0);
+
+        const darkCards = gsap.utils.toArray('.dark-card') as HTMLElement[];
+        const lightCards = gsap.utils.toArray('.light-card') as HTMLElement[];
+        
+        darkCards.forEach((dc, i) => {
+          const dcRect = dc.getBoundingClientRect();
+          const sectionRect = containerRef.current!.getBoundingClientRect();
+          const cardCenterX = (dcRect.left - sectionRect.left) + dcRect.width / 2;
+          const cardCenterY = (dcRect.top - sectionRect.top) + dcRect.height / 2;
+
+          const rightSpaceX = window.innerWidth * 0.7 - cardCenterX;
+          const rightSpaceY = window.innerHeight * 0.5 - cardCenterY;
+
+          const reverseIndex = darkCards.length - 1 - i; 
+          const stackShiftX = reverseIndex * 10;
+          const stackShiftY = reverseIndex * 10;
+          const stackDepth = reverseIndex * -30;
+
+          // Initial state
+          gsap.set([dc, lightCards[i]], { 
+            x: rightSpaceX + stackShiftX,
+            y: rightSpaceY + stackShiftY, 
+            z: -200 + stackDepth,
+            rotationY: -25,
+            rotationX: 15,
+            rotationZ: 5,
+            opacity: 1,
+            scale: 0.45
+          });
+          
+          const flyDelay = 0.2 + reverseIndex * 0.12;
+
+          tl.to([dc, lightCards[i]], {
+            keyframes: [
+              { x: window.innerWidth * 0.2 - cardCenterX, y: window.innerHeight * 0.3 - cardCenterY, z: -50, rotationZ: -15, rotationY: 20, rotationX: -10, scale: 0.65, duration: 1.0, ease: 'sine.out' },
+              { x: window.innerWidth * 0.8 - cardCenterX, y: window.innerHeight * 0.7 - cardCenterY, z: 100, rotationZ: 15, rotationY: -20, rotationX: 10, scale: 0.85, duration: 1.0, ease: 'sine.inOut' },
+              { x: 0, y: 0, z: 0, rotationZ: 0, rotationY: 0, rotationX: 0, scale: 1, duration: 1.2, ease: 'power3.inOut' }
+            ]
+          }, flyDelay);
+        });
       });
 
       // Slow orbital rotation (continuous, independent of scroll)
