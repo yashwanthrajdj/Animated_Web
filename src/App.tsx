@@ -5,6 +5,7 @@ import { ProjectGallery } from './components/ui/ProjectGallery';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { AboutSection } from './components/layout/AboutSection';
+import { ServicesSection } from './components/layout/ServicesSection';
 import { ContactSection } from './components/layout/ContactSection';
 import { Footer } from './components/layout/Footer';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -24,7 +25,7 @@ function App() {
       <main className="relative z-10 w-full block">
         <HeroSection />
         <AboutSection />
-        <HorizontalScroll />
+        <ServicesSection />
         <ProjectGallery />
         <ContactSection />
         <Footer />
