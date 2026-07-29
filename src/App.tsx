@@ -1,6 +1,5 @@
 import { Preloader } from './components/layout/Preloader';
 import { HeroSection } from './components/layout/HeroSection';
-import { HorizontalScroll } from './components/layout/HorizontalScroll';
 import { ProjectGallery } from './components/ui/ProjectGallery';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/layout/Navbar';

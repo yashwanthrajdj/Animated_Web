@@ -45,17 +45,9 @@ const cardConfigs = [
   { gradient: 'linear-gradient(135deg, #3B82F6, #1D4ED8)', accent: '#3B82F6' },
 ];
 
-// Fan positions: where cards end up after spreading
-const fanPositions = [
-  { x: -900, y: 150, rotation: -15, scale: 0.8 },
-  { x: -600, y: 60,  rotation: -10, scale: 0.85 },
-  { x: -300, y: 10,  rotation: -5,  scale: 0.9 },
-  { x: 0,    y: -20, rotation: 0,   scale: 1 },
-  { x: 300,  y: 10,  rotation: 5,   scale: 0.9 },
-  { x: 600,  y: 60,  rotation: 10,  scale: 0.85 },
-  { x: 900,  y: 150, rotation: 15,  scale: 0.8 },
-];
-
+// We animate the cards directly from their CSS stack position (which uses `calc(var(--card-index) * ...)`).
+// We animate the cards directly from their CSS stack position (which uses `calc(var(--card-index) * ...)`).
+// No need for a static array of fan positions.
 function ServiceCard({ srv, config, index, isLight, className }: {
   srv: typeof services[0]; config: typeof cardConfigs[0]; index: number; isLight: boolean; className?: string;
 }) {
