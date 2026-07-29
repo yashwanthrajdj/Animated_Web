@@ -80,19 +80,25 @@ export function AboutSection() {
           );
         }
 
-        // Animate the top-right corner comet patterns — using fromTo inside the timeline 
-        // to guarantee explicit start and end states, preventing drift
-        tl.fromTo(card.querySelectorAll('.corner-comet-1'),
-          { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none" }, 0
+        // Animate the top-right corner patterns — Triggered on scroll
+        // Draws the lines completely from start to end, once.
+        gsap.fromTo(card.querySelectorAll('.corner-comet-1'),
+          { strokeDasharray: "400 400", strokeDashoffset: 400 },
+          { strokeDashoffset: 0, duration: 1.5, ease: "power2.out", force3D: true,
+            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" }
+          }
         );
-        tl.fromTo(card.querySelectorAll('.corner-comet-2'),
-          { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none" }, 0.1
+        gsap.fromTo(card.querySelectorAll('.corner-comet-2'),
+          { strokeDasharray: "400 400", strokeDashoffset: 400 },
+          { strokeDashoffset: 0, duration: 1.5, ease: "power2.out", delay: 0.1, force3D: true,
+            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" }
+          }
         );
-        tl.fromTo(card.querySelectorAll('.corner-comet-3'),
-          { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none" }, 0.2
+        gsap.fromTo(card.querySelectorAll('.corner-comet-3'),
+          { strokeDasharray: "400 400", strokeDashoffset: 400 },
+          { strokeDashoffset: 0, duration: 1.5, ease: "power2.out", delay: 0.2, force3D: true,
+            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" }
+          }
         );
       });
 
@@ -228,9 +234,9 @@ export function AboutSection() {
                 <path d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-cyan)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-purple)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-cyan)" strokeWidth="2" strokeDasharray="150 400" />
+                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-cyan)" strokeWidth="2" />
+                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-purple)" strokeWidth="2" />
+                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-cyan)" strokeWidth="2" />
               </svg>
             </div>
 
@@ -255,9 +261,9 @@ export function AboutSection() {
                 <path d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-purple)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-cyan)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-purple)" strokeWidth="2" strokeDasharray="150 400" />
+                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-purple)" strokeWidth="2" />
+                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-cyan)" strokeWidth="2" />
+                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-purple)" strokeWidth="2" />
               </svg>
             </div>
 
@@ -282,9 +288,9 @@ export function AboutSection() {
                 <path d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
                 <path d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-cyan)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-purple)" strokeWidth="2" strokeDasharray="150 400" />
-                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-cyan)" strokeWidth="2" strokeDasharray="150 400" />
+                <path className="corner-comet-1" d="M 0 1 L 151 1 A 40 40 0 0 1 191 41 L 191 192" stroke="url(#comet-cyan)" strokeWidth="2" />
+                <path className="corner-comet-2" d="M 16 17 L 151 17 A 24 24 0 0 1 175 41 L 175 176" stroke="url(#comet-purple)" strokeWidth="2" />
+                <path className="corner-comet-3" d="M 32 33 L 151 33 A 8 8 0 0 1 159 41 L 159 160" stroke="url(#comet-cyan)" strokeWidth="2" />
               </svg>
             </div>
 
