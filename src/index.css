@@ -51,4 +51,11 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 9999px;
   }
+  
+  /* SVG comet initial state — prevents broken rendering before GSAP initializes */
+  .corner-comet-1,
+  .corner-comet-2,
+  .corner-comet-3 {
+    stroke-dashoffset: 300;
+  }
 }

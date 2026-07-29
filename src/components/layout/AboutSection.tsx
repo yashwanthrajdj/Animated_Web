@@ -80,18 +80,19 @@ export function AboutSection() {
           );
         }
 
-        // Animate the top-right corner comet patterns (FAST)
-        gsap.fromTo(card.querySelectorAll('.corner-comet-1'),
+        // Animate the top-right corner comet patterns — using fromTo inside the timeline 
+        // to guarantee explicit start and end states, preventing drift
+        tl.fromTo(card.querySelectorAll('.corner-comet-1'),
           { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none", scrollTrigger: { trigger: card, start: "top 95%", end: "top 30%", scrub: 0.5 } }
+          { strokeDashoffset: -600, ease: "none" }, 0
         );
-        gsap.fromTo(card.querySelectorAll('.corner-comet-2'),
+        tl.fromTo(card.querySelectorAll('.corner-comet-2'),
           { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none", scrollTrigger: { trigger: card, start: "top 92%", end: "top 25%", scrub: 0.5 } }
+          { strokeDashoffset: -600, ease: "none" }, 0.1
         );
-        gsap.fromTo(card.querySelectorAll('.corner-comet-3'),
+        tl.fromTo(card.querySelectorAll('.corner-comet-3'),
           { strokeDashoffset: 300 },
-          { strokeDashoffset: -600, ease: "none", scrollTrigger: { trigger: card, start: "top 90%", end: "top 20%", scrub: 0.5 } }
+          { strokeDashoffset: -600, ease: "none" }, 0.2
         );
       });
 
@@ -114,52 +115,57 @@ export function AboutSection() {
         }
       );
 
-      // Nucleus pulse scale
+      // Nucleus pulse — Use Opacity and Y instead of Scale!
+      // Scaling a Lottie container to 0 often breaks its internal canvas dimensions,
+      // causing the shrinking bug on resize/reload.
       gsap.fromTo('.network-nucleus-inner',
-        { scale: 0, opacity: 0 },
-        { scale: 1, opacity: 1, ease: "elastic.out(1, 0.4)", force3D: true,
-          scrollTrigger: { trigger: '.works-section', start: "top 60%", end: "top 40%", scrub: 1 }
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", force3D: true,
+          scrollTrigger: { 
+            trigger: '.works-section', 
+            start: "top 60%", 
+            toggleActions: 'play none none none' // Play once, never reverse
+          }
         }
       );
-      // Network cards & lines explicit sequential animation (Numbered 1-2-3-4-5)
-      
+
+      // Network cards & lines
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
-        // 1. Desktop Sequence: Pinned Scrubbed Timeline
-        const tlDesktop = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.works-section',
-            start: 'center center',
-            end: '+=2500', // Pin for 2500px of scrolling
-            scrub: 1,
-            pin: true,
-          }
-        });
-
-        // Animate circuit lines drawing out
-        tlDesktop.fromTo('.circuit-line',
+        // Desktop: Circuit lines draw out (one-shot, not scrubbed)
+        gsap.fromTo('.circuit-line',
           { clipPath: 'inset(50% 50% 50% 50%)', opacity: 0 },
-          { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, stagger: 0.2, ease: 'none', force3D: true }
+          { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, stagger: 0.15, duration: 0.8, ease: 'power2.out', force3D: true,
+            scrollTrigger: { 
+              trigger: '.works-section', 
+              start: 'top 40%', 
+              toggleActions: 'play none none none'
+            }
+          }
         );
         
-        // Animate desktop cards popping synchronously with lines
-        tlDesktop.fromTo('.desktop-card',
-          { scale: 0.5, opacity: 0, y: 50 },
-          { scale: 1, opacity: 1, y: 0, stagger: 0.2, ease: 'back.out(1.5)', force3D: true },
-          "<0.1" // start each card slightly after its line starts drawing
+        // Desktop cards pop in (one-shot)
+        gsap.fromTo('.desktop-card',
+          { scale: 0.8, opacity: 0, y: 30 },
+          { scale: 1, opacity: 1, y: 0, stagger: 0.12, duration: 0.7, ease: 'back.out(1.2)', force3D: true,
+            scrollTrigger: { 
+              trigger: '.works-section', 
+              start: 'top 35%', 
+              toggleActions: 'play none none none'
+            }
+          }
         );
       });
 
       mm.add("(max-width: 1023px)", () => {
-        // 2. Mobile Sequence (Just cards, no pin)
         gsap.fromTo('.mobile-card',
-          { scale: 0.8, opacity: 0, y: 40 },
-          { scale: 1, opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(1.5)', force3D: true,
+          { scale: 0.9, opacity: 0, y: 30 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(1.2)', force3D: true,
             scrollTrigger: {
               trigger: '.works-section',
-              start: 'top 60%',
-              toggleActions: 'play none none reverse'
+              start: 'top 70%',
+              toggleActions: 'play none none none'
             }
           }
         );
@@ -177,7 +183,7 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto w-full pt-16">
         
         {/* Intro */}
-        <div className="flex flex-col mb-32">
+        <div className="flex flex-col mb-24 md:mb-32">
           <h2 ref={textRef} className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter max-w-5xl leading-[1.1] mb-12" style={{ perspective: "1000px" }}>
             {headline.split(" ").map((word, i) => (
               <span key={i} className="inline-block overflow-hidden mr-3 md:mr-5 pb-2">
@@ -294,9 +300,9 @@ export function AboutSection() {
 
 
         {/* How VolQen Works — Network Topology */}
-        <div className="works-section mt-32 pt-32 border-t border-glass-border">
-          <div className="mb-16 text-center relative z-20 px-4">
-            <h2 className="works-heading text-3xl md:text-5xl font-bold tracking-tighter mb-6 will-change-transform">Technology Services Built For Growth</h2>
+        <div className="works-section mt-24 md:mt-32 pt-24 md:pt-32 border-t border-glass-border">
+          <div className="mb-16 md:mb-20 text-center relative z-20 px-4">
+            <h2 className="works-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-6 will-change-transform">Technology Services Built For Growth</h2>
             <p className="max-w-2xl mx-auto text-lg md:text-2xl leading-relaxed font-medium">
               {"Our delivery culture is practical, transparent, and built for long-term business confidence.".split(" ").map((word, i) => (
                 <span key={i}>
@@ -307,10 +313,10 @@ export function AboutSection() {
           </div>
 
           {/* Neat Grid Layout Surrounding the Lottie */}
-          <div className="relative w-full max-w-7xl mx-auto mt-12 px-4">
+          <div className="relative w-full max-w-7xl mx-auto mt-12 px-4 pb-20">
             
             {/* Desktop: 3 Column Grid with Lottie in Center */}
-            <div className="hidden lg:grid grid-cols-3 gap-x-8 gap-y-16 items-center justify-items-center relative">
+            <div className="hidden lg:grid grid-cols-3 gap-x-8 gap-y-12 xl:gap-y-16 items-center justify-items-center relative">
               {/* Central Lottie (Spans 2 Rows to eliminate empty gaps) */}
               <div className="col-start-2 row-start-1 row-span-2 flex justify-center items-center w-full h-full relative z-0">
                 
@@ -329,10 +335,10 @@ export function AboutSection() {
                   <div className="circuit-line absolute top-[50%] left-[50%] w-[calc(100%+32px)] h-[25%] border-t-2 border-r-2 border-[#7B2FFF]/40 shadow-[0_0_10px_rgba(123,47,255,0.5)] rounded-tr-[30px]"></div>
                   
                   {/* To Card 5 (Bottom Center) */}
-                  <div className="circuit-line absolute top-[50%] left-[50%] w-[2px] h-[calc(50%+60px)] border-l-2 border-[#00F0FF]/40 shadow-[0_0_10px_rgba(0,240,255,0.5)] -translate-x-1/2"></div>
+                  <div className="circuit-line absolute top-[50%] left-[50%] w-[2px] h-[calc(50%+40px)] border-l-2 border-[#00F0FF]/40 shadow-[0_0_10px_rgba(0,240,255,0.5)] -translate-x-1/2"></div>
                 </div>
 
-                <div className="network-nucleus relative w-[400px] h-[400px] shrink-0 z-20 flex items-center justify-center">
+                <div className="network-nucleus relative w-full max-w-[400px] aspect-square shrink-0 z-20 flex items-center justify-center">
                   {/* Mask background to hide circuit lines crossing the very center point */}
                   <div className="absolute inset-10 bg-[#050505] rounded-full z-0 blur-[10px]"></div>
                   <div className="network-nucleus-inner w-full h-full relative flex items-center justify-center z-10">
@@ -377,8 +383,8 @@ export function AboutSection() {
                 </div>
               </div>
 
-              {/* Row 3 (Bottom Center) */}
-              <div className="col-start-2 row-start-3 w-full max-w-[260px] mx-auto desktop-card mt-[-40px]">
+              {/* Row 3 (Bottom Center) - Ensure it's not cut off */}
+              <div className="col-start-2 row-start-3 w-full max-w-[260px] mx-auto desktop-card mt-[-20px] mb-8">
                 <div className="relative glass-panel px-6 py-8 rounded-3xl border border-white/10 text-center group bg-[#050505]/80 backdrop-blur-md hover:border-[#00F0FF]/50 hover:-translate-y-2 hover:shadow-[0_0_30px_-5px_rgba(0,240,255,0.2)] transition-all duration-300 overflow-hidden cursor-default">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-[#00F0FF]/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                   <span className="relative block text-[10px] font-bold tracking-[0.2em] mb-4 rounded-full w-10 h-10 mx-auto flex items-center justify-center border border-[#00F0FF]/40 text-[#00F0FF] bg-[#00F0FF]/10">05</span>
